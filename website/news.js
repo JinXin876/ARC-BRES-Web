@@ -20,7 +20,7 @@ function latestNews(){return [...newsRecords].sort((a,b)=>b.startDate.localeComp
 function newsStatus(record,lang){const t=newsWords[lang];return newsPeriod(record)==='past'?t.pastTag:record.startDate<=newsToday()?t.ongoing:t.nextTag}
 function newsHomeList(lang, limit = 3){
   const records=latestNews().slice(0,limit);
-  return records.length?records.map(r=>`<article class="news-item"><div class="news-date">${newsDates(r,lang)}</div><h3>${newsTitleMarkup(r,lang)}</h3>${newsField(r,'summary',lang)?`<p>${newsEscape(newsField(r,'summary',lang))}</p>`:''}${r.format==='pdf'?'<span class="news-format">PDF</span>':''}</article>`).join(''):`<p>${lang==='ja'?'お知らせはまだありません。':'No announcements are listed yet.'}</p>`;
+  return records.length?records.map(r=>`<article class="news-item"><div class="news-date">${newsDates(r,lang)}</div><h3>${newsTitleMarkup(r,lang)}</h3>${newsField(r,'summary',lang)?`<p>${newsEscape(newsField(r,'summary',lang))}</p>`:''}${r.format==='pdf'?newsDetailMarkup(r,lang):''}</article>`).join(''):`<p>${lang==='ja'?'お知らせはまだありません。':'No announcements are listed yet.'}</p>`;
 }
 function newsHomeEvent(lang){
   const upcoming=eventRecords.filter(r=>newsPeriod(r)==='upcoming').sort((a,b)=>a.startDate.localeCompare(b.startDate));
@@ -30,7 +30,7 @@ function newsHomeEvent(lang){
     return `<p>${newsWords[lang].noUpcoming}</p>${hasPast
       ? `<a class="program-link" href="news.html?lang=${lang}&amp;period=past#events-heading"><span>${newsWords[lang].past}</span><span aria-hidden="true">→</span></a>` : ''}`;
   }
-  return `<div class="event-record"><span class="event-state">${newsStatus(record,lang)}</span><div class="news-date">${newsDates(record,lang)}</div><h4>${newsTitleMarkup(record,lang)}</h4></div>`;
+  return `<div class="event-record"><span class="event-state">${newsStatus(record,lang)}</span><div class="news-date">${newsDates(record,lang)}</div><h4>${newsTitleMarkup(record,lang)}</h4>${record.format==='pdf'?newsDetailMarkup(record,lang):''}</div>`;
 }
 function newsMarkup(lang){
   const t=newsWords[lang],home='index.html?lang='+lang;
