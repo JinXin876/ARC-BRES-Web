@@ -5,7 +5,7 @@ Maintain website content in one Google spreadsheet. Google Apps Script exports o
 ## Set up the spreadsheet once
 
 1. Upload [ARC-BRES-Content.xlsx](ARC-BRES-Content.xlsx) to Drive and open it as a Google spreadsheet. Use **File → Save as Google Sheets** if it opens in Excel compatibility mode.
-2. In the spreadsheet, choose **Extensions → Apps Script**. Paste the contents of [export-site-content.gs](scripts/export-site-content.gs) into the bound project and save.
+2. In the spreadsheet, choose **Extensions → Apps Script**. Paste the contents of [export-site-content.gs](scripts/export-site-content.gs) into the bound project and save. If reusing the previous ARC-BRES News script project, replace the previous News code so there is one ARC-BRES menu.
 3. Refresh the spreadsheet to see **ARC-BRES → Export site-content.json**. Authorize the script if prompted.
 
 ## Maintain and export content
@@ -39,6 +39,8 @@ The workbook includes existing site records and ten announcements from the previ
 | 2019 | | Research exchange and field visits | 共同研究とフィールド見学 | | | |
 
 Dates use `YYYY-MM-DD`. A Sakura archival report may use a four-digit year in `startDate` with a blank `endDate`. Leave `endDate` blank for a single-day item. Enter a title in at least one language. Links and summaries are optional. For a PDF, use a public HTTPS address or an existing site path such as `files/seminar.pdf`.
+
+For a PDF hosted with the site, copy the file into `website/files/` and enter its relative path in the row's `url` column, such as `files/seminar.pdf`. When hosting the website, include the PDF in the deployed `files/` folder. The JSON stores the link. A URL ending in `.pdf` displays as **View program (PDF)** in News and Events. Re-export the JSON after adding or changing a link.
 
 For **Partners**, enter a unique `id`, an institution name, and a country. Reuse the same English country spelling across rows. Leave `x` and `y` blank to show the institution in the chart and details only. Map coordinates use the existing 503 × 578 image. For **Shared Instruments**, use `Yayoi` or `Tanashi` in `campus`. For **Publications**, use a public URL or an `assets/` path for the cover, and put each table-of-contents item on its own line in the corresponding `parts` cell.
 
