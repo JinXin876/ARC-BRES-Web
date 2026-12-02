@@ -4,6 +4,8 @@ Maintain website content in one Google spreadsheet. Google Apps Script exports o
 
 ## Set up the spreadsheet once
 
+https://docs.google.com/spreadsheets/d/1iXWCvIpe5SZc3eQIkua6d6KSPohpnIvfwX5dUWR37lo/edit?usp=sharing This is the Google sheet with GAS to generate json file.
+
 1. Upload [ARC-BRES-Content.xlsx](ARC-BRES-Content.xlsx) to Drive and open it as a Google spreadsheet. Use **File → Save as Google Sheets** if it opens in Excel compatibility mode.
 2. In the spreadsheet, choose **Extensions → Apps Script**. Paste the contents of [export-site-content.gs](scripts/export-site-content.gs) into the bound project and save.
 3. Refresh the spreadsheet to see **ARC-BRES → Export site-content.json**. Authorize the script if prompted.
