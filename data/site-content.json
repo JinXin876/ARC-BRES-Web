@@ -2,6 +2,17 @@
   "schemaVersion": 3,
   "news": [
     {
+      "id": "news-638a84e9766b07c7",
+      "startDate": "2026-12-28",
+      "endDate": "2026-12-28",
+      "titleEn": "Test1",
+      "titleJa": "Test1",
+      "summaryEn": "Test1",
+      "summaryJa": "Test1",
+      "url": "",
+      "format": "web"
+    },
+    {
       "id": "news-37529e85797b9788",
       "startDate": "2026-07-28",
       "endDate": "2026-07-28",
