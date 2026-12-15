@@ -1,4 +1,4 @@
-# ARC-BRES website · v6
+# ARC-BRES website · v2
 
 Edit website records in Google Sheets, export them with Google Apps Script, and publish the resulting `website/data/site-content.json`. Changes become visible after the new JSON is deployed and the page is refreshed.
 
