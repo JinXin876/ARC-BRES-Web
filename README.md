@@ -118,17 +118,7 @@ The website can stay on a local HTTP preview or the university server while GitH
    | `ARC_BRES_GITHUB_TOKEN` | The token for the test repository. Keep it in Apps Script and restrict who can edit the script project. |
 
 3. Reload Google Sheets and choose **ARC-BRES → Publish site-content.json to GitHub**. Authorize the script when prompted. The script validates the sheets before publishing. Check the reported commit in GitHub. When the spreadsheet matches the file already committed, there is no new commit.
-4. Open the JSON file in GitHub and use **Raw** to obtain its public HTTPS URL. Set `SITE_CONTENT_URL` at the top of [news-store.js](website/news-store.js) to that URL, for example `https://raw.githubusercontent.com/your-account/arc-bres-data-test/main/data/site-content.json`. Start the usual HTTP preview or deploy the updated `news-store.js` on the university server. Leave `SITE_CONTENT_URL` empty to use `data/site-content.json` served beside the website as described above.
-5. Edit one record in the test sheet, publish again and refresh the website. Check that the edited record appears. If an update takes a moment to arrive, check the Raw URL for the new content before refreshing again. On the university server, verify that any Content Security Policy allows requests to the configured JSON host.
-
-Paths for PDFs and images, such as `files/seminar-23.pdf` and `assets/people/first-last.jpg`, are still relative to the website. Upload those files to the website host when adding attachments.
-
-### Publish automatically every day
-
-1. Replace the existing exporter in the spreadsheet’s **Extensions → Apps Script** editor with the current [export script](scripts/export-site-content.gs) and save.
-2. In **Project Settings → Script properties**, add `ARC_BRES_SPREADSHEET_ID`. Use the part of the spreadsheet URL between `/d/` and `/edit`. Keep the four GitHub properties listed above. Set the project time zone to `Asia/Tokyo` if the schedule should follow Japan time.
-3. In the editor, select `publishSiteContentOnSchedule` and run it once. Authorize it if prompted and confirm the execution log reports a commit or says the file already matches the spreadsheet.
-4. Open **Triggers → Add Trigger**. Select `publishSiteContentOnSchedule`, deployment **Head**, event source **Time-driven**, and **Day timer**. Choose a daily time window and save. Check **Executions** after the first scheduled run. The trigger runs under the account that created it.
+4. Open the JSON file in GitHub and use **Raw** to obtain its public HTTPS URL. Set `SITE_CONTENT_URL` at the top of [news-store.js](website/news-store.js) to that URL. Start the usual HTTP preview or deploy the updated `news-store.js` on the server.
 
 ### Preview on Windows
 
