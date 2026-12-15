@@ -1,0 +1,89 @@
+.location-page .location-breadcrumb {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  padding: .9rem 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--muted);
+  font-size: .85rem;
+}
+.location-breadcrumb a:hover { text-decoration: underline; }
+.location-content { padding-bottom: clamp(2rem, 6vw, 4rem); }
+.location-page-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.location-campus { margin-top: clamp(1.25rem, 3vw, 2.5rem); }
+.location-campus + .location-campus {
+  margin-top: clamp(2rem, 5vw, 4rem);
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+  border-top: 1px solid #d2e0db;
+}
+.location-page .location-campus h2,
+.location-page .location-office h2 { margin: 0 0 .8rem; font-size: clamp(1.45rem, 3vw, 2.1rem); line-height: 1.3; }
+.location-campus-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(1.25rem, 4vw, 3rem); }
+.location-travel,
+.location-labs {
+  border-top: 2px solid #729e8e;
+  padding-top: 1rem;
+}
+.location-campus h3 { margin: 0 0 .35rem; font-size: 1rem; }
+.location-travel address + h3 { margin-top: 1.25rem; }
+.location-content address { font-style: normal; }
+.location-travel ul { color: var(--muted); padding-inline-start: 1.3rem; margin: .3rem 0 .55rem; }
+.location-office dd a { color: var(--green); text-decoration: underline; text-underline-offset: .18em; }
+.location-labs {
+  align-self: start;
+  padding-inline: clamp(.85rem, 2vw, 1.35rem);
+  padding-bottom: clamp(.85rem, 2vw, 1.35rem);
+  border-radius: 0 0 8px 8px;
+  background: #f2f7f5;
+}
+.location-campus .location-labs h3 { margin-bottom: .7rem; }
+.location-labs ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .65rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.location-lab-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  height: 100%;
+  padding: .8rem .85rem;
+  border: 1px solid #d2e0db;
+  border-radius: 5px;
+  background: #fff;
+  line-height: 1.35;
+}
+.location-lab-name { display: block; font-weight: 650; }
+.location-lab-person { display: block; margin-top: .3rem; color: var(--muted); font-size: .87rem; }
+a.location-lab-card:hover { background: #e7f2ed; border-color: #729e8e; }
+a.location-lab-card .location-lab-name { text-decoration: underline; text-underline-offset: .18em; }
+.location-office {
+  margin-top: clamp(1.25rem, 3vw, 2.5rem);
+  padding-bottom: clamp(1.25rem, 3vw, 2.5rem);
+  border-bottom: 1px solid #d2e0db;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: .75rem clamp(1rem, 4vw, 3rem);
+}
+.location-office dl { margin: 0; }
+.location-office dl div { display: grid; grid-template-columns: minmax(5rem, auto) minmax(0, 1fr); gap: .6rem; }
+.location-office dt { font-weight: 650; }
+.location-office dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .location-campus-grid, .location-office { grid-template-columns: minmax(0, 1fr); }
+}
