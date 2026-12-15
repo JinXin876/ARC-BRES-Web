@@ -5,7 +5,7 @@ Edit website records in Google Sheets, export them with Google Apps Script, and 
 ## Set up Google Sheets once
 
 1. For a new spreadsheet, upload [ARC-BRES-Content_sample.xlsx](ARC-BRES-Content_sample.xlsx) to Drive. Open it and choose **File → Save as Google Sheets** if it opens in Excel compatibility mode. The sample contains the 12 content tabs and their column headers.
-2. If already have a working spreadsheet, keep it as maintenance copy. Open the sample separately and use **Copy to → Existing spreadsheet** on any missing tabs. Check for **Staff**, **Staff Profiles**, **Seminar Details**, and **Seminar Talks** if upgrading from an earlier setup. Restore copied tab names to match the sample. The exporter also accepts the older `Publications` name for `Book Publications`.
+2. If already have a working spreadsheet, keep it as maintenance copy. Open the sample separately and use **Copy to → Existing spreadsheet** on any missing tabs.
 3. In the working spreadsheet, open **Extensions → Apps Script**. Add the ARC-BRES export script with [export-site-content.gs](scripts/export-site-content.gs), save it, and reload the spreadsheet. Authorize the script if prompted.
 
 ## Find the tab for each page
