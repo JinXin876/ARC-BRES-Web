@@ -96,29 +96,26 @@ In **Book Publications**, use one row per book.
 
 Upload site-hosted PDFs to `website/files/` and use a relative link such as `files/seminar-23.pdf` in the corresponding spreadsheet cell. Shared files need a direct public HTTP(S) link if hosted elsewhere. The exporter records the URL. Include the file when uploading the website. A URL ending in `.pdf` displays as **View program (PDF)** in the News & Events lists.
 
-## Export, preview and publish
+## Publish content through GitHub
 
-1. In Google Sheets, choose **ARC-BRES → Export site-content.json → Download site-content.json**. If validation reports an error, correct the tab, row or field named in the message and export again.
-2. Save the download as `website/data/site-content.json`. If the browser adds `(1)` to the filename, remove it so the name is exactly `site-content.json`.
-3. Preview the affected page and switch between **EN** and **JP**. For an activity, check **Upcoming** or **Past activities**. Click any new detail links or attachments before publishing.
-4. Replace `data/site-content.json` in the deployed website and upload any new files under `files/` or `assets/`. If you edited website text or the layout, deploy the affected HTML, JS or CSS files as well. Refresh the deployed page to verify the update.
+Google Apps Script reads and validates the content in Google Sheets, generates `site-content.json`, and publishes it to a specified path in a GitHub repository. When a visitor opens or refreshes a page, the website requests the JSON from GitHub and displays the available content.
 
-### Test GitHub publishing with a personal repository
+1. Install the [Apps Script](https://github.com/JinXin876/ARC-BRES-Web/blob/ARC-BRES-Web_v2/scripts/export-site-content.gs) in the spreadsheet. In **Project Settings → Script properties**, configure the destination and token.
 
-The website can stay on a local HTTP preview or the university server while GitHub hosts the JSON. The GitHub repository only needs the JSON for this test.
-
-1. Create or choose an initialized public test repository and note its branch. Use a copy of the spreadsheet containing content ready for public viewing. Create a GitHub fine-grained personal access token scoped to that repository with **Contents: Read and write**.
-2. Install the current [Apps Script](scripts/export-site-content.gs) in the test spreadsheet. In Apps Script, open **Project Settings → Script properties** and set the following values.
-
-   | Property | Example or purpose |
+   | Property | Value or purpose |
    | --- | --- |
-   | `ARC_BRES_GITHUB_REPO` | `your-account/arc-bres-data-test` |
-   | `ARC_BRES_GITHUB_BRANCH` | `main`, or the branch you initialized |
-   | `ARC_BRES_GITHUB_PATH` | `data/site-content.json`, relative to the repository root |
-   | `ARC_BRES_GITHUB_TOKEN` | The token for the test repository. Keep it in Apps Script and restrict who can edit the script project. |
+   | `ARC_BRES_GITHUB_REPO` | Repository owner and name, for example `JinXin876/ARC-BRES-Web` |
+   | `ARC_BRES_GITHUB_BRANCH` | Destination branch, for example `main` |
+   | `ARC_BRES_GITHUB_PATH` | File path within the repository, for example `data/site-content.json` |
+   | `ARC_BRES_GITHUB_TOKEN` | A fine-grained token with **Contents: Read and write** access to the repository. Store it in script properties. |
 
-3. Reload Google Sheets and choose **ARC-BRES → Publish site-content.json to GitHub**. Authorize the script when prompted. The script validates the sheets before publishing. Check the reported commit in GitHub. When the spreadsheet matches the file already committed, there is no new commit.
-4. Open the JSON file in GitHub and use **Raw** to obtain its public HTTPS URL. Set `SITE_CONTENT_URL` at the top of [news-store.js](website/news-store.js) to that URL. Start the usual HTTP preview or deploy the updated `news-store.js` on the server.
+2. Edit the content in Google Sheets. Choose **ARC-BRES → Publish site-content.json to GitHub** and authorize the script if prompted. If validation reports an error, correct the indicated tab, row or field and publish again. If the generated content matches the GitHub file, no new commit is made.
+
+3. In [news-store.js](https://github.com/JinXin876/ARC-BRES-Web/blob/ARC-BRES-Web_v2/website/news-store.js), set `SITE_CONTENT_URL` to the public GitHub **Raw** URL for the JSON file. Deploy that configuration with the website. The repository and branch must match the publishing destination above.
+
+4. Open or refresh the affected website page and check the updates in **EN** and **JP**. For activities, check **Upcoming** or **Past activities**, and open new detail links and attachments. GitHub's raw file may take a short time to reflect a new commit.
+
+Changes to HTML, JavaScript, CSS and site-hosted photos or PDFs still need to be uploaded to the website server. The JSON contains the paths or URLs of those files.
 
 ### Preview on Windows
 
