@@ -478,6 +478,17 @@
   ],
   "center": [
     {
+      "id": "news-34efd31128082927",
+      "startDate": "2027-12-30",
+      "endDate": "2027-12-30",
+      "titleEn": "Test_Center Seminar · Academic year 2027, session 2",
+      "titleJa": "Test_2027年度第1回センターセミナー（2026.12.30）",
+      "summaryEn": "Test_Center Seminar · Academic year 2027, session 2",
+      "summaryJa": "Test_2027年度第1回センターセミナー（2026.12.30）",
+      "url": "",
+      "format": "web"
+    },
+    {
       "id": "news-28a31e1b27cb10a7",
       "startDate": "2026-12-30",
       "endDate": "2026-12-30",
