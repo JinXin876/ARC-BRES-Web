@@ -166,7 +166,7 @@ if(!isSubpage||isNews||isSeminar||isResource||page==='sakura-science'){
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{const y=window.scrollY;const l=b.dataset.lang;try{localStorage.setItem('arc-bres-language',l)}catch{}const next=new URL(location.href);next.searchParams.set('lang',l);history.replaceState(null,'',next);render(l);window.scrollTo(0,y)}));
 initPrimaryNav();
 }
-let saved;try{saved=localStorage.getItem('arc-bres-language')}catch{}let lang=new URLSearchParams(location.search).get('lang')||saved||'en';loadNewsData().then(() => {
+let saved;try{saved=localStorage.getItem('arc-bres-language')}catch{}let lang=new URLSearchParams(location.search).get('lang')||saved||'en';Promise.all([loadNewsData(), typeof loadPapersData === 'function' ? loadPapersData() : Promise.resolve()]).then(() => {
   render(lang === 'ja' ? 'ja' : 'en');
   // Anchor targets are inserted by render(), after the browser first opens the URL.
   if (location.hash) {

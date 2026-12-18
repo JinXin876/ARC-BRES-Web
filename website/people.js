@@ -128,6 +128,8 @@ function staffProfileMarkup(profile, lang) {
   if (!profile) return `<section class="wrap staff-profile-missing"><h1>${copy.missing}</h1>
     <a class="textlink" href="${directory}">${copy.back}</a></section>`;
   const heading = newsEscape(profile.label);
+  const isPapersPage = new URLSearchParams(location.search).get('view') === 'papers' && paperResearcherId(profile.id);
+  const profileUrl = `staff-profile.html?person=${encodeURIComponent(profile.id)}&amp;lang=${lang}`;
   const sections = profile.sections.map(({type, heading, lines}) => {
     const title = type === 'lab' ? heading || profile.unit : heading;
     const body = type === 'list'
@@ -142,7 +144,7 @@ function staffProfileMarkup(profile, lang) {
     <nav class="wrap news-breadcrumb" aria-label="${lang === 'ja' ? 'パンくずリスト' : 'Breadcrumb'}">
       <a href="index.html?lang=${lang}">${copy.home}</a><span aria-hidden="true">/</span>
       <a href="${directory}">${copy.title}</a><span aria-hidden="true">/</span>
-      <span aria-current="page">${heading}</span>
+      ${isPapersPage ? `<a href="${profileUrl}">${heading}</a><span aria-hidden="true">/</span><span aria-current="page">${lang === 'ja' ? '論文一覧' : 'Papers'}</span>` : `<span aria-current="page">${heading}</span>`}
     </nav>
     <article class="wrap staff-profile">
       <div class="staff-profile-header">
@@ -150,14 +152,16 @@ function staffProfileMarkup(profile, lang) {
         <div><p class="staff-profile-role">${newsEscape(profile.role)}</p><h1>${heading}</h1>
           ${profile.divisionLabel ? `<p>${newsEscape(profile.divisionLabel)}</p>` : ''}</div>
       </div>
-      <div class="staff-profile-info">
+      ${isPapersPage ? papersMarkup(profile, lang) : `<div class="staff-profile-info">
         <div class="staff-profile-story">
           ${sections}
         </div>
         <div class="staff-profile-affiliation">
-          ${profile.unit ? `<section>
-            <h2>${copy.unit}</h2>
+          ${profile.unit ? `<section class="staff-profile-lab">
             ${staffAffiliation(profile.unit, profile.labUrl)}
+          </section>` : ''}
+          ${paperResearcherId(profile.id) ? `<section class="staff-profile-papers">
+            <a class="staff-lab-link" href="staff-profile.html?person=${encodeURIComponent(profile.id)}&amp;lang=${lang}&amp;view=papers">${lang === 'ja' ? '発表論文' : 'Published papers'}</a>
           </section>` : ''}
           ${showContact ? `<section class="staff-profile-contact">
             <h2>Contact</h2>
@@ -170,6 +174,6 @@ function staffProfileMarkup(profile, lang) {
             </dl>
           </section>` : ''}
         </div>
-      </div>
+      </div>`}
     </article>`;
 }
