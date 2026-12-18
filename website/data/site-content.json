@@ -2,6 +2,28 @@
   "schemaVersion": 3,
   "news": [
     {
+      "id": "news-d3db33788f1cf630",
+      "startDate": "2026-12-31",
+      "endDate": "2026-12-31",
+      "titleEn": "Test2",
+      "titleJa": "Test2",
+      "summaryEn": "Test2",
+      "summaryJa": "Test2",
+      "url": "",
+      "format": "web"
+    },
+    {
+      "id": "news-7b957c2b4e51e878",
+      "startDate": "2026-12-28",
+      "endDate": "2026-12-28",
+      "titleEn": "Test_News_parts",
+      "titleJa": "Test_News",
+      "summaryEn": "Test_News",
+      "summaryJa": "Test_News",
+      "url": "",
+      "format": "web"
+    },
+    {
       "id": "news-37529e85797b9788",
       "startDate": "2026-07-28",
       "endDate": "2026-07-28",
@@ -114,6 +136,17 @@
   ],
   "events": [
     {
+      "id": "news-05a4fcea17a46b30",
+      "startDate": "2026-12-29",
+      "endDate": "2026-12-29",
+      "titleEn": "Test_Events",
+      "titleJa": "Test_Events",
+      "summaryEn": "Test_Events",
+      "summaryJa": "Test_Events",
+      "url": "",
+      "format": "web"
+    },
+    {
       "id": "news-7ec7e49a0f9c38a7",
       "startDate": "2025-07-28",
       "endDate": "2025-08-02",
@@ -126,6 +159,18 @@
     }
   ],
   "sakura": [
+    {
+      "id": "news-371dac64efa418c2",
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-01",
+      "titleEn": "Test_Sakura",
+      "titleJa": "Test_Sakura",
+      "yearOnly": true,
+      "summaryEn": "",
+      "summaryJa": "",
+      "url": "",
+      "format": "web"
+    },
     {
       "id": "news-76800da7aa5a6fed",
       "startDate": "2019-01-01",
@@ -188,6 +233,17 @@
     }
   ],
   "bioresource": [
+    {
+      "id": "news-a648312b242eeaae",
+      "startDate": "2026-12-29",
+      "endDate": "2026-12-29",
+      "titleEn": "Test_Bioresource & Environmental Sciences Seminar",
+      "titleJa": "Test_Bioresource & Environmental Sciences Seminar",
+      "summaryEn": "Test_Bioresource & Environmental Sciences Seminar",
+      "summaryJa": "Test_Bioresource & Environmental Sciences Seminar",
+      "url": "",
+      "format": "web"
+    },
     {
       "id": "news-f339f49bfff8f91b",
       "startDate": "2026-07-23",
@@ -432,6 +488,28 @@
     }
   ],
   "center": [
+    {
+      "id": "news-34efd31128082927",
+      "startDate": "2027-12-30",
+      "endDate": "2027-12-30",
+      "titleEn": "Test_Center Seminar · Academic year 2027, session 2",
+      "titleJa": "Test_2027年度第1回センターセミナー（2026.12.30）",
+      "summaryEn": "Test_Center Seminar · Academic year 2027, session 2",
+      "summaryJa": "Test_2027年度第1回センターセミナー（2026.12.30）",
+      "url": "",
+      "format": "web"
+    },
+    {
+      "id": "news-28a31e1b27cb10a7",
+      "startDate": "2026-12-30",
+      "endDate": "2026-12-30",
+      "titleEn": "Test_Center Seminar · Academic year 2026, session 2",
+      "titleJa": "Test_2026年度第1回センターセミナー（2026.12.30）",
+      "summaryEn": "Test_Center Seminar · Academic year 2026, session 2",
+      "summaryJa": "Test_2026年度第1回センターセミナー（2026.12.30）",
+      "url": "",
+      "format": "web"
+    },
     {
       "id": "news-1914d18441fe40db",
       "startDate": "2026-07-23",
@@ -1204,6 +1282,16 @@
       "category": "Producer federation",
       "categoryJa": "生産者団体",
       "color": "#3E3A39"
+    },
+    {
+      "id": "partner-41",
+      "country": "Test",
+      "countryJa": "Test",
+      "name": "Test",
+      "nameJa": "Test",
+      "category": "University",
+      "categoryJa": "大学",
+      "color": "#3E3A39"
     }
   ],
   "instruments": [
@@ -1438,6 +1526,14 @@
       "campus": "Tanashi",
       "room": "226",
       "contact": "津釜"
+    },
+    {
+      "nameEn": "Test",
+      "nameJa": "Test",
+      "model": "Test",
+      "campus": "Tanashi",
+      "room": "1",
+      "contact": "2"
     }
   ],
   "publications": [
@@ -1462,6 +1558,28 @@
       "contributorsUrl": "https://www.anesc.u-tokyo.ac.jp/anescwp/wp-content/uploads/2020/04/anesc_book_01_writer.pdf",
       "partsEn": "Bioresources and sustainable societies\nBioresources as genetic resources\nSustainable use of bioresources",
       "partsJa": "生物資源の多面性と持続的社会\n遺伝資源としての生物資源\n生物資源の持続的利用"
+    },
+    {
+      "titleEn": "Test",
+      "titleJa": "Test",
+      "subtitleEn": "Test",
+      "subtitleJa": "Test",
+      "summaryEn": "Test",
+      "summaryJa": "Test",
+      "editorEn": "Test",
+      "editorJa": "Test",
+      "publisherEn": "Test",
+      "publisherJa": "Test",
+      "year": "2000",
+      "languageEn": "Japanese",
+      "languageJa": "日本語",
+      "isbn": "",
+      "image": "",
+      "url": "",
+      "contentsUrl": "",
+      "contributorsUrl": "",
+      "partsEn": "",
+      "partsJa": ""
     }
   ],
   "staff": [
@@ -2012,6 +2130,23 @@
       "phone": "",
       "fax": "",
       "sections": []
+    },
+    {
+      "id": "test",
+      "division": "interorganizational-collaboration",
+      "nameEn": "Test",
+      "nameJa": "Test",
+      "roleEn": "test",
+      "roleJa": "Test",
+      "affiliationEn": "Test",
+      "affiliationJa": "Test",
+      "campus": "",
+      "photo": "",
+      "labUrl": "",
+      "email": "",
+      "phone": "",
+      "fax": "",
+      "sections": []
     }
   ],
   "seminarDetails": [
@@ -2156,6 +2291,30 @@
           "affiliationJa": "国際半乾燥熱帯作物研究所（ICRISAT）",
           "topicEn": "ICRISAT’s approach to conserving crop genetic resources and using them to manage pests and diseases",
           "topicJa": "作物遺伝資源の保全と病害虫対策への活用に関するICRISATの取り組み"
+        }
+      ]
+    },
+    {
+      "id": "99",
+      "series": "bioresource",
+      "date": "2026-12-29",
+      "time": "13:00–13:50",
+      "titleEn": "Test_ARC-BRES Bioresource & Environmental Sciences Seminar #99",
+      "titleJa": "第Test回 ARC-BRES生物資源環境学セミナー",
+      "venueEn": "Room 105/106, Main Building, Tanashi Campus, The University of Tokyo",
+      "venueJa": "東京大学 田無キャンパス 本館105・106講義室",
+      "descriptionEn": "",
+      "descriptionJa": "",
+      "flyerUrl": "",
+      "legacyUrl": "",
+      "talks": [
+        {
+          "speakerEn": "Test",
+          "speakerJa": "Test_2026",
+          "affiliationEn": "Test",
+          "affiliationJa": "Test",
+          "topicEn": "Test",
+          "topicJa": "Test"
         }
       ]
     }
